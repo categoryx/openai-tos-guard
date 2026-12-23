@@ -1,0 +1,34 @@
+{
+  "pages": {
+    "https://openai.com/policies/eu-terms-of-use/": {
+      "sha256": "565a316dd08ed483d72f15b12ca1943f0ffcfda6f738c5d73d939e2a9b89c481",
+      "read_on": "2026-12-18",
+      "normalizer": "main-visible-whitespace-v1"
+    },
+    "https://openai.com/policies/services-agreement/": {
+      "sha256": "5cd33eb88affc958fd063ee6729b25aa011aa89b33d6ce7e8c6d303a34414ecb",
+      "read_on": "2026-12-18",
+      "normalizer": "main-visible-whitespace-v1"
+    },
+    "https://openai.com/policies/usage-policies/": {
+      "sha256": "67fc14aed335e73eb028f9a109de4aff42484fa8893de855f75d1ac54180f96b",
+      "read_on": "2026-12-18",
+      "normalizer": "main-visible-whitespace-v1"
+    },
+    "https://openai.com/policies/sign-in-with-chatgpt-terms/": {
+      "sha256": "506e632281f20faa1bdef4aec1f065686ad1ab3394ac37e918a831a518234fca",
+      "read_on": "2026-12-18",
+      "normalizer": "main-visible-whitespace-v1"
+    },
+    "https://openai.com/policies/service-terms/": {
+      "sha256": "ee568d3a92a74135cae39b8555bf7932d7d0384828521d66603398169e559782",
+      "read_on": "2026-12-18",
+      "normalizer": "main-visible-whitespace-v1"
+    },
+    "https://openai.com/policies/row-terms-of-use/": {
+      "sha256": "11baa94d1daabe88baf1943c59e5045c779abfc471f22a4d40498d315b25f8b3",
+      "read_on": "2026-12-23",
+      "normalizer": "main-visible-whitespace-v1"
+    }
+  }
+}

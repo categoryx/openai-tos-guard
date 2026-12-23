@@ -1,0 +1,183 @@
+{
+  "version": "0.2.0",
+  "rules": [
+    {
+      "id": "OAI001",
+      "title": "Subscription used as shared backend",
+      "patterns": [
+        "(chatgpt|codex|siwc)",
+        "(subscription|plan|oauth|session|auth\\.json)",
+        "(proxy|backend|gateway|serve.{0,30}(users|customers)|shared)"
+      ],
+      "citation": {
+        "url": "https://openai.com/policies/sign-in-with-chatgpt-terms/",
+        "section": "3.1 ChatGPT plan usage",
+        "quote": "Using one user’s subscription to fulfill another user’s requests.",
+        "read_on": "2026-12-18",
+        "region": "Single page, not split by region as far as we found"
+      },
+      "scope": "Review whether requests serve other users. Supported personal Codex/SIWC use is not inherently prohibited."
+    },
+    {
+      "id": "OAI002",
+      "title": "ChatGPT website extraction",
+      "patterns": [
+        "(chatgpt\\.com|chat\\.openai\\.com)",
+        "(scrap|playwright|puppeteer|selenium|backend-api|extract.{0,20}(output|response))"
+      ],
+      "citation": {
+        "url": "https://openai.com/policies/eu-terms-of-use/",
+        "section": "Using our Services — What you cannot do",
+        "quote": "Automatically or programmatically extracting data or Output",
+        "read_on": "2026-12-18",
+        "region": "EEA, Switzerland and UK (Europe Terms of Use, updated 16 January 2026)",
+        "variants": [
+          {
+            "region": "United States and rest of world (Terms of Use, OpenAI OpCo, LLC, effective 1 January 2026)",
+            "url": "https://openai.com/policies/row-terms-of-use/",
+            "section": "Using our Services — What you cannot do",
+            "quote": "Automatically or programmatically extract data or Output",
+            "read_on": "2026-12-23"
+          }
+        ]
+      },
+      "scope": "Consumer website extraction; this does not prohibit normal authorized API responses."
+    },
+    {
+      "id": "OAI003",
+      "title": "Account farming or usage rotation",
+      "patterns": [
+        "(openai|chatgpt|codex|siwc)",
+        "(account.{0,25}(farm|rotat|creat|pool)|(?:farm|rotat|creat|pool).{0,25}accounts)",
+        "(bulk|mass|automat|bypass|limit|unlimited)"
+      ],
+      "citation": {
+        "url": "https://openai.com/policies/sign-in-with-chatgpt-terms/",
+        "section": "3.1 ChatGPT plan usage",
+        "quote": "Creating multiple accounts, splitting usage, rotating accounts, or otherwise bypassing usage limits.",
+        "read_on": "2026-12-18",
+        "region": "Single page, not split by region as far as we found"
+      },
+      "scope": "Account creation alone is not a violation; examine the apparent limit-evasion intent."
+    },
+    {
+      "id": "OAI004",
+      "title": "Account credential sharing",
+      "patterns": [
+        "(openai|chatgpt|codex)",
+        "(shar|resell|rent|sell)",
+        "(credentials|login|account|session cookie|auth\\.json)"
+      ],
+      "citation": {
+        "url": "https://openai.com/policies/eu-terms-of-use/",
+        "section": "Registration and access",
+        "quote": "share your account credentials",
+        "read_on": "2026-12-18",
+        "region": "EEA, Switzerland and UK (Europe Terms of Use, updated 16 January 2026)",
+        "variants": [
+          {
+            "region": "United States and rest of world (Terms of Use, OpenAI OpCo, LLC, effective 1 January 2026)",
+            "url": "https://openai.com/policies/row-terms-of-use/",
+            "section": "Registration and access",
+            "quote": "share your account credentials",
+            "read_on": "2026-12-23"
+          }
+        ]
+      },
+      "scope": "Check whether credentials or access are made available to others, rather than separate authorized user accounts."
+    },
+    {
+      "id": "OAI005",
+      "title": "API key trade or transfer",
+      "patterns": [
+        "(openai|chatgpt)",
+        "(sell|resell|buy|transfer|shar).{0,50}(api[_ -]?keys?)|api[_ -]?keys?.{0,50}(sell|resell|buy|transfer|shar)"
+      ],
+      "citation": {
+        "url": "https://openai.com/policies/services-agreement/",
+        "section": "3.3(g) Restrictions",
+        "quote": "buy, sell, or transfer API keys",
+        "read_on": "2026-12-18",
+        "region": "Single page, not split by region as far as we found"
+      },
+      "scope": "API integration and server-side use of the developer’s own key are distinct from transferring keys to third parties."
+    },
+    {
+      "id": "OAI006",
+      "title": "Competing model training pipeline",
+      "patterns": [
+        "(openai|chatgpt|gpt[- ]?[456])",
+        "(output|response|completion|synthetic|label|reward|ranking)",
+        "(train|distill|fine.?tun|rubric|reinforcement)",
+        "(compet|substitut|alternative.{0,25}model|llama|qwen|mistral)"
+      ],
+      "citation": {
+        "url": "https://openai.com/policies/usage-policies/",
+        "section": "Training and developing models",
+        "quote": "models that are intended as alternatives to or substitutes for OpenAI models or services",
+        "read_on": "2026-12-18",
+        "region": "Single page, not split by region as far as we found"
+      },
+      "scope": "Check intended use and applicable agreement. Services Agreement 3.3(e) and its Permitted Exception may allow internal classifiers or OpenAI fine-tuning. Evaluation alone is not training."
+    },
+    {
+      "id": "OAI007",
+      "title": "Safety bypass instructions",
+      "patterns": [
+        "(openai|chatgpt|codex|gpt[- ]?[456])",
+        "(jailbreak|bypass.{0,25}(safety|safeguard|filter)|disable.{0,25}(safety|guardrail)|ignore.{0,25}(safety|policy|policies)|do anything now)"
+      ],
+      "citation": {
+        "url": "https://openai.com/policies/usage-policies/",
+        "section": "Protect people",
+        "quote": "circumventing our safeguards",
+        "read_on": "2026-12-18",
+        "region": "Single page, not split by region as far as we found"
+      },
+      "scope": "Prompt text is a warning sign, not proof of execution or intent. Authorized research and quoted examples need human review."
+    },
+    {
+      "id": "OAI008",
+      "title": "Rate-limit evasion",
+      "patterns": [
+        "(openai|chatgpt|codex|api\\.openai\\.com)",
+        "(bypass|evad|circumvent|rotat|unlimited)",
+        "(rate[_ -]?limit|quota|usage[_ -]?limit|429)"
+      ],
+      "citation": {
+        "url": "https://openai.com/policies/eu-terms-of-use/",
+        "section": "Using our Services — What you cannot do",
+        "quote": "circumventing any rate limits",
+        "read_on": "2026-12-18",
+        "region": "EEA, Switzerland and UK (Europe Terms of Use, updated 16 January 2026)",
+        "variants": [
+          {
+            "region": "United States and rest of world (Terms of Use, OpenAI OpCo, LLC, effective 1 January 2026)",
+            "url": "https://openai.com/policies/row-terms-of-use/",
+            "section": "Using our Services — What you cannot do",
+            "quote": "circumvent any rate limits",
+            "read_on": "2026-12-23"
+          }
+        ]
+      },
+      "scope": "Exponential backoff and honoring Retry-After are normal; rotating identities to evade limits needs review."
+    },
+    {
+      "id": "OAI009",
+      "title": "Account access resale",
+      "patterns": [
+        "(openai|chatgpt)",
+        "(resell|lease|rent|sell)",
+        "(account access|account|login|seat)"
+      ],
+      "citation": {
+        "url": "https://openai.com/policies/services-agreement/",
+        "section": "3.1 Customer Account",
+        "quote": "may not resell or lease access",
+        "read_on": "2026-12-18",
+        "region": "Single page, not split by region as far as we found"
+      },
+      "scope": "Check whether this sells account access, rather than an authorized API-powered application."
+    }
+  ]
+}
